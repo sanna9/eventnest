@@ -7,9 +7,6 @@ import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.eventnest.R;
@@ -104,8 +101,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
         } else if (itemId == R.id.nav_registrations){
             fragment = new MyRegistrationFragment();
         } else {
-            // TODO: replace each placeholder when its screen is built (Considering switch: cases)
-            fragment = StudentPlaceholderFragment.newInstance(getString(titleRes));
+            fragment = new NotificationsFragment();
         }
         binding.toolbar.setTitle(titleRes);
         getSupportFragmentManager().beginTransaction()
