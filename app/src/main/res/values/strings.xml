@@ -146,4 +146,8 @@
     <string name="error_notification_send">Could not send the message. Please try again.</string>
     <string name="toast_notification_sent">Message sent to %1$d registered students</string>
 
+    <string name="notification_permission_denied">Phone notifications are disabled. Your messages remain saved in the app.</string>
+    <string name="notification_channel_name">Event notifications</string>
+    <string name="notification_channel_description">Event updates and reminders for registered students</string>
+
 </resources>
