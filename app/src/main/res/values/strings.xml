@@ -173,4 +173,8 @@
     <string name="error_current_password_wrong">Current password is incorrect</string>
     <string name="error_password_same">New password must be different</string>
 
+    <!--  Student notification  -->
+    <string name="empty_notifications">No notifications yet</string>
+    <string name="notification_unknown_event">Event</string>
+
 </resources>

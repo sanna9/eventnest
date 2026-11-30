@@ -2,6 +2,8 @@ package com.example.eventnest.data.dao;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
+
+import com.example.eventnest.data.entity.Event;
 import com.example.eventnest.data.entity.Notification;
 import java.util.List;
 
@@ -22,4 +24,8 @@ public interface NotificationDao {
             "WHERE StudentID = :studentID " +
             "ORDER BY SentDate DESC, NotificationID DESC")
     List<Notification> getNotificationsByStudent(int studentID);
+
+    @Query("SELECT * FROM Events WHERE EventID IN " +
+            "(SELECT EventID FROM Notifications WHERE StudentID = :studentID)")
+    List<Event> getEventsOfNotifications(int studentID);
 }
