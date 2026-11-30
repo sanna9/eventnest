@@ -47,6 +47,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         session = new SessionManager(this);
+      
 
         // Only a signed-in student may access this screen.
         if (!session.isLoggedIn()
@@ -92,12 +93,8 @@ public class StudentDashboardActivity extends AppCompatActivity {
         binding.toolbar.inflateMenu(R.menu.menu_student_toolbar);
 
         binding.toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_logout) {
-                // Remove displayed messages before another user signs in.
-                NotificationManagerCompat.from(this).cancelAll();
-
-                session.logout();
-                returnToLogin();
+            if (item.getItemId() == R.id.action_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
                 return true;
             }
 
@@ -273,6 +270,10 @@ public class StudentDashboardActivity extends AppCompatActivity {
 
         if (itemId == R.id.nav_events) {
             fragment = new AvailableEventsFragment();
+        } else if (itemId == R.id.nav_history){
+            fragment = new RegistrationHistoryFragment();
+        } else if (itemId == R.id.nav_registrations){
+            fragment = new MyRegistrationFragment();
         } else {
             // Keep the existing placeholders until the screens are connected.
             fragment = StudentPlaceholderFragment.newInstance(
