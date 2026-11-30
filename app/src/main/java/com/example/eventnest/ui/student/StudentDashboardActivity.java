@@ -13,12 +13,9 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-<<<<<<< HEAD
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
-=======
->>>>>>> 2c44226ca4a534331aab8a2a926b2a443c78b0d3
 import androidx.fragment.app.Fragment;
 
 import com.example.eventnest.R;
@@ -278,6 +275,10 @@ public class StudentDashboardActivity extends AppCompatActivity {
         } else if (itemId == R.id.nav_registrations){
             fragment = new MyRegistrationFragment();
         } else {
+            // Keep the existing placeholders until the screens are connected.
+            fragment = StudentPlaceholderFragment.newInstance(
+                    getString(titleRes)
+            );
             fragment = new NotificationsFragment();
         }
 
